@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://code.
+    jquery.com/jquery-3.7.1.min.js"></script>
+    <title>jQuery Selectors Demo</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { margin: 5px 0; padding: 5px; }
+        button { margin-top: 10px; padding: 5px 10px; }
+    </style>
+</head>
+<body>
+
+<p id="demo">This is my paragraph</p>
+<h1 class="demoo">This is my first heading</h1>
+<h2>This is my second heading</h2>
+
+<form>
+    <input type="text" placeholder="enter the name" name="user" />
+    <input type="password" placeholder="enter the password" name="pwd" />
+</form>
+
+<button id="btnChange">Change All</button>
+<button id="btnReset">Reset All</button>
+<p id="ppp"></p>
+<script>
+$(document).ready(function(){
+
+    // ===== Function 1: Change all texts and styles =====
+    function changeAll() {
+        // ID selector
+        $('#demo').text('Paragraph changed using ID selector');
+        $('#demo').css('background-color','yellow');
+
+        // Class selector
+        $('.demoo').text('Heading changed using class selector');
+        $('.demoo').css('color','blue');
+        $('.demoo').show(2000); // show if hidden
+
+        // Element (tag) selector
+        $('h2').text('Heading changed using tag selector');
+        $('h2').css('color','green');
+
+        // Attribute selector
+        $('[placeholder]').css('color','red');
+
+        // Value selector
+        $('[placeholder="enter the name"]').val('John Doe');
+
+        // Partial value selectors
+        $('[placeholder^="enter"]').css('border', '2px solid green'); // starts with
+        $('[placeholder$="name"]').css('background-color', 'lightblue'); // ends with
+        $('[placeholder*="pass"]').css('color','purple'); // contains
+    }
+
+    // ===== Function 2: Reset all texts and styles =====
+    function resetAll() {
+        $('#demo').text('This is my paragraph');
+        $('#demo').css('background-color','white');
+
+        $('.demoo').text('This is my first heading');
+        $('.demoo').css('color','black');
+        $('.demoo').show(); // show in case hidden
+
+        $('h2').text('This is my second heading');
+        $('h2').css('color','black');
+
+        $('[placeholder]').css('color','black');
+        $('[placeholder="enter the name"]').val('');
+        $('[placeholder^="enter"]').css('border','1px solid #ccc');
+        $('[placeholder$="name"]').css('background-color','white');
+        $('[placeholder*="pass"]').css('color','black');
+    }
+
+    // ===== Button clicks to call functions =====
+    $('#btnChange').click(changeAll);
+    $('#btnReset').click(resetAll);
+    let ar=$('p').text();
+ $('#ppp').text(ar);
+
+});
+</script>
+
+</body>
+</html>
